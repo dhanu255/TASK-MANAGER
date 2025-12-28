@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Daily Tasks & Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🐧 Task Manager</h1>
+            <div class="penguin-container">
+                <div class="penguin" id="penguin">
+                    <div class="penguin-body">
+                        <div class="penguin-belly"></div>
+                    </div>
+                    <div class="penguin-face">
+                        <div class="penguin-eye left"></div>
+                        <div class="penguin-eye right"></div>
+                        <div class="penguin-beak"></div>
+                    </div>
+                    <div class="penguin-feet">
+                        <div class="foot left"></div>
+                        <div class="foot right"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Notification Area -->
+        <div class="notification-area" id="notificationArea"></div>
+
+        <!-- Task Input Section -->
+        <section class="task-input-section">
+            <div class="input-container">
+                <input type="text" id="taskInput" placeholder="Enter your task..." maxlength="100">
+                <input type="datetime-local" id="taskDateTime" placeholder="Set reminder time">
+                <button id="addTaskBtn" class="btn-primary">Add Task</button>
+            </div>
+        </section>
+
+        <!-- Task List Section -->
+        <section class="task-list-section">
+            <h2>Today's Tasks</h2>
+            <div class="task-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <ul id="taskList" class="task-list"></ul>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="analytics-section">
+            <h2>Monthly Analytics</h2>
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <h3>Task Completion Trends</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Task Distribution</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
